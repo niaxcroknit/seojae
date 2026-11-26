@@ -21,6 +21,11 @@ Reading-log Android app (Capacitor 8 wrapping one HTML page). The user is not a 
 - `.github/workflows/android.yml` builds a debug APK on every push to main; check the run after pushing.
 - Store images: `npm run store:images` (needs playwright). Screenshots are 1080×1920 with realistic sample books.
 
+## Features added in 1.1.0 (versionCode 2)
+- Import (`#importFile` in the records block): reads an export `.json`, adds new books, keeps whichever copy has the newer `updatedAt`, skips identical ones, never deletes. Stores have `saveMany` for this.
+- Yearly recap (`#recapBtn`, shown when a book was finished this year; in January it looks back at last year): drawn on a canvas (1080 wide) — covers, top-rated book, most-highlighted book with its longest highlight, busiest month. Saved via Share (app), `downloads` (Claude), Web Share/download (web). Fonts must be loaded with `document.fonts.load` for every weight drawn.
+- Export/recap file names are ASCII (`seojaehankyeon-…`); browsers drop Korean download names.
+
 ## Not done yet
 - One-liner sharing between users (planned with Supabase; per-book one-liners only, covers stay private).
 - AI cover text reading in the app.

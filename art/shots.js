@@ -28,6 +28,8 @@ const books = [
   await ctx.addInitScript((data) => {
     localStorage.setItem('reading-log-books', JSON.stringify(data));
     const stub = { readFile: () => Promise.reject(new Error('none')), writeFile: () => Promise.resolve({ uri: '' }), share: () => Promise.resolve(), addListener: () => Promise.resolve({ remove() {} }), exitApp() {} };
+    // capacitor.js decides the platform from androidBridge, like on a real phone
+    window.androidBridge = { postMessage: function () {} };
     window.Capacitor = { isNativePlatform: () => true, registerPlugin: () => stub };
   }, books);
   const p = await ctx.newPage();
@@ -47,6 +49,9 @@ const books = [
   await p.click('#backBtn'); await p.waitForTimeout(300);
   await p.evaluate(() => window.scrollTo(0, document.body.scrollHeight)); await p.waitForTimeout(300);
   await p.screenshot({ path: out(5) });
+  await p.click('#recapBtn');
+  await p.waitForFunction(() => document.getElementById('recapImg').naturalWidth > 0, null, { timeout: 15000 }); await p.waitForTimeout(300);
+  await p.screenshot({ path: out(6) });
   console.log(errs.join('\n') || 'no errors');
   await b.close();
 })();

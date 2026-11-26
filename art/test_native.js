@@ -56,6 +56,25 @@ const init = fakePhone + 'window.Capacitor = { DEBUG: false, isLoggingEnabled: f
   await p.evaluate(() => window.__pressBack()); await p.waitForTimeout(200);
   await p.evaluate(() => window.scrollTo(0, 99999)); await p.click('#exportBtn'); await p.waitForTimeout(500);
   r.exportMsg = await p.evaluate(() => document.getElementById('exportMsg').textContent);
+  // 1.1: finish a book → yearly recap image is written and shared
+  await p.evaluate(() => window.scrollTo(0, 0));
+  await p.click('.item'); await p.waitForTimeout(300);
+  await p.click('#dStatus [data-v="done"]'); await p.waitForTimeout(300);
+  await p.evaluate(() => window.__pressBack()); await p.waitForTimeout(300);
+  await p.evaluate(() => window.scrollTo(0, 99999));
+  await p.click('#recapBtn');
+  await p.waitForFunction(() => document.getElementById('recapImg').naturalWidth > 0, null, { timeout: 15000 });
+  await p.click('#recapSave'); await p.waitForTimeout(500);
+  r.recapMsg = await p.evaluate(() => document.getElementById('recapMsg').textContent);
+  await p.evaluate(() => window.__pressBack()); await p.waitForTimeout(200);
+  r.recapClosedByBack = await p.evaluate(() => document.getElementById('recap').hidden);
+  // 1.1: import a file → books saved and backed up
+  const importFile = path.resolve(require('os').tmpdir(), 'seojae-import-test.json');
+  fs.writeFileSync(importFile, JSON.stringify({ app: '서재한켠', version: 1, books: [{ id: 'imp1', title: '불러온 책', author: '테스트', status: 'unread' }] }));
+  await p.setInputFiles('#importFile', importFile); await p.waitForTimeout(300);
+  await p.click('#importYes'); await p.waitForTimeout(1500);
+  r.afterImport = await p.evaluate(() => [...document.querySelectorAll('.item .t')].map(e => e.textContent));
+  r.backupAfterImport = await p.evaluate(() => JSON.parse(window.__files['books.json'] || '[]').map(b => b.title));
   r.calls = await p.evaluate(() => window.__sent);
   r.errors = errs;
   console.log(JSON.stringify(r, null, 1));
