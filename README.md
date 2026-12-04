@@ -6,7 +6,7 @@
 | | |
 |---|---|
 | 앱 ID | `com.nia.seojaehankyeon` (Play에 처음 올린 뒤에는 바꿀 수 없어요) |
-| 버전 | 1.1.0 (versionCode 2) |
+| 버전 | 1.1.0 (versionCode 4, 2026-12-04 Play 업로드) |
 | 웹에서 바로 쓰기 | https://niaxcroknit.github.io/seojae/ (기록은 그 브라우저에만 저장돼요) |
 | 개인정보처리방침 | https://niaxcroknit.github.io/seojae/privacy/ |
 
@@ -54,4 +54,4 @@ npm run sync           # www/ 다시 만들고 android/에 복사
 npm run test:native    # 실제 Capacitor 연결 스크립트로 앱 동작 시험 (playwright 필요)
 ```
 
-업데이트를 Play에 올릴 때는 `android/app/build.gradle`의 `versionCode`를 1씩 올려요.
+업데이트를 Play에 올릴 때는 `android/app/build.gradle`의 `versionCode`를 1씩 올려요. 지금까지 Play에 올라간 마지막 번호는 **4**라서 다음은 **5**예요.
