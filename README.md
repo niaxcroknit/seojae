@@ -6,7 +6,7 @@
 | | |
 |---|---|
 | 앱 ID | `com.nia.seojaehankyeon` (Play에 처음 올린 뒤에는 바꿀 수 없어요) |
-| 버전 | 1.1.0 (versionCode 4, 2026-12-04 Play 업로드) |
+| 버전 | 1.1.3 (versionCode 5, 하단 배너 광고 추가) |
 | 웹에서 바로 쓰기 | https://niaxcroknit.github.io/seojae/ (기록은 그 브라우저에만 저장돼요) |
 | 개인정보처리방침 | https://niaxcroknit.github.io/seojae/privacy/ |
 
